@@ -1,3 +1,6 @@
 [alias]
 build-wasm = "build --target wasm32-unknown-unknown"
 check-wasm = "check --target wasm32-unknown-unknown"
+
+[target.wasm32-unknown-unknown]
+rustflags = ["--cfg", "no_salsa_async_drops"]
