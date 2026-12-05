@@ -1,13 +1,13 @@
 //! Provides code completion function.
 
+use crate::{analyzer::Analyzer, error::AnalyzerError};
 use ra_hir::PrefixKind;
 use ra_ide::{CallableSnippets, CompletionConfig, CompletionFieldsToResolve, RaFixtureConfig};
 use ra_ide_db::imports::insert_use::{ImportGranularity, InsertUseConfig};
-
-use crate::{analyzer::Analyzer, error::AnalyzerError};
+use serde::Serialize;
 
 /// Represents a text edit operation.
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Serialize)]
 pub struct TextEdit {
     /// The start byte offset of the text to be replaced.
     pub start: u32,
@@ -18,7 +18,7 @@ pub struct TextEdit {
 }
 
 /// Represents a completion item returned by the analyzer.
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Serialize)]
 pub struct CompletionItem {
     /// The label of the completion item.
     pub label: String,

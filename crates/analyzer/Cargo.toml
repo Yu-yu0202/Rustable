@@ -16,3 +16,4 @@ ra_cfg.workspace = true
 
 triomphe = "0.1.17"
 thiserror = "2.0.21"
+serde = { version = "1.0.229", features = ["derive"] }
