@@ -18,6 +18,7 @@ use std::collections::{BTreeMap, BTreeSet};
 
 /// A named configuration for a user project in an environment.
 #[derive(Clone, Debug)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct Profile {
     /// The edition of the project.
     pub edition: Edition,

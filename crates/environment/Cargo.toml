@@ -4,9 +4,13 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 
+[features]
+serde = ["dep:serde", "serde/rc", "camino/serde1", "semver/serde"]
+
 [dependencies]
 camino = "1.2.6"
 semver = "1.0.28"
+serde = { workspace = true, optional = true }
 thiserror = "2.0.21"
 
 [lints]

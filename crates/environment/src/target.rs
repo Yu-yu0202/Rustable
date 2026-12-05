@@ -16,10 +16,12 @@ use std::collections::BTreeSet;
 
 /// A unique identifier for a target platform.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct TargetId(pub u32);
 
 /// Represents a target platform for which code can be compiled.
 #[derive(Clone, Debug)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct Target {
     /// The target triple.
     pub triple: String,
@@ -35,6 +37,7 @@ pub struct Target {
 
 /// Represents the endianness of a target platform.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum Endian {
     /// The Little-endian.
     Little,

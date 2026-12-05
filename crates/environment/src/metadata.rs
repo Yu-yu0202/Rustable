@@ -13,6 +13,7 @@
 
 /// Represents the metadata of an environment, including its name, version, and toolchain information.
 #[derive(Clone, Debug)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct EnvironmentMetadata {
     /// The name of the environment.
     pub name: String,
@@ -24,6 +25,7 @@ pub struct EnvironmentMetadata {
 
 /// Represents the toolchain information, including its version, commit hash, and channel.
 #[derive(Clone, Debug)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct ToolchainInfo {
     /// The version of the toolchain.
     pub version: semver::Version,
@@ -34,6 +36,7 @@ pub struct ToolchainInfo {
 }
 /// Represents the channel of the toolchain.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum Channel {
     /// The stable channel of the toolchain.
     Stable,

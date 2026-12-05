@@ -19,6 +19,7 @@ use thiserror::Error;
 
 /// Represents a unique identifier for a crate in the crate graph.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct CrateId(pub u32);
 
 /// Represents collection of crates and their relationships in a Rust project.
@@ -160,6 +161,7 @@ pub enum DependencyError {
 
 /// Represents a crate in the crate graph.
 #[derive(Clone, Debug)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct Crate {
     /// The name of the crate.
     pub name: String,
@@ -190,6 +192,7 @@ pub struct Crate {
 
 /// Represents a dependency of a crate in the crate graph.
 #[derive(Clone, Debug)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct Dependency {
     /// The resolved name by which the depending crate refers to this dependency.
     ///
@@ -204,6 +207,7 @@ pub struct Dependency {
 
 /// Represents the origin of a Rust crate.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum CrateOrigin {
     /// The crate is part of the Rust sysroot (e.g., `std`, `core`).
     Sysroot,
@@ -215,6 +219,7 @@ pub enum CrateOrigin {
 
 /// Represents the kind of a Rust crate.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum CrateKind {
     /// The crate is a library crate.
     Library,
@@ -226,6 +231,7 @@ pub enum CrateKind {
 
 /// Represents the edition of a Rust crate.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum Edition {
     /// The 2015 edition of Rust.
     E2015,

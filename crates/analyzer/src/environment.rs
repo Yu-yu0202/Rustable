@@ -147,6 +147,7 @@ pub(super) fn load(
             crate_ids[&id].0,
             &krate.dependencies,
             &crate_ids,
+            krate.origin != EnvironmentOrigin::Sysroot,
         )?;
     }
 
@@ -171,7 +172,13 @@ pub(super) fn load(
         cwd,
         workspace_data[&profile.target].clone(),
     );
-    add_dependencies(&mut graph, user_crate, &profile.dependencies, &crate_ids)?;
+    add_dependencies(
+        &mut graph,
+        user_crate,
+        &profile.dependencies,
+        &crate_ids,
+        true,
+    )?;
 
     change.set_roots(roots);
     change.set_crate_graph(graph);
@@ -208,11 +215,15 @@ fn add_dependencies(
     from: CrateBuilderId,
     dependencies: &[Dependency],
     ids: &HashMap<CrateId, (CrateBuilderId, EnvironmentOrigin)>,
+    inject_sysroot: bool,
 ) -> Result<(), EnvironmentLoadError> {
     for dep in dependencies {
         let (to, origin) = ids[&dep.crate_id];
         let name = CrateName::normalize_dashes(&dep.name);
-        let is_sysroot = origin == EnvironmentOrigin::Sysroot;
+        // rust-analyzer's sysroot bit controls implicit extern-prelude
+        // filtering (e.g. `#![no_std]`), not the origin of explicit edges
+        // between the standard libraries.
+        let is_sysroot = inject_sysroot && origin == EnvironmentOrigin::Sysroot;
         graph
             .add_dep(
                 from,

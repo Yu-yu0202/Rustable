@@ -18,14 +18,17 @@ use thiserror::Error;
 
 /// A unique identifier for a source file.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct FileId(pub u32);
 
 /// A unique identifier for a source root, which is a collection of source files.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct SourceRootId(pub u32);
 
 /// Represents a source file, including its path and content.
 #[derive(Clone, Debug)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct SourceFile {
     /// The path to the source file.
     pub path: Utf8PathBuf,
@@ -35,6 +38,7 @@ pub struct SourceFile {
 
 /// Represents a source root, which is a collection of source files.
 #[derive(Clone, Debug)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct SourceRoot {
     /// The files contained in this source root.
     pub files: Vec<FileId>,

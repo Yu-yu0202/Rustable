@@ -13,6 +13,7 @@
 
 /// Represents a configuration option (`#[cfg(...)]`) for conditional compilation.
 #[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum Cfg {
     /// A flag configuration option.
     ///

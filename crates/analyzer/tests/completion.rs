@@ -134,7 +134,7 @@ include!(env!("POINT_FILE"));
     krate.env = [("POINT_FILE".into(), "first.rs".into())].into();
     let original = environment.crate_graph.insert_crate(krate.clone())?;
     let first = environment.crate_graph.insert_crate(krate.clone())?;
-    krate.env = [("POINT_FILE".into(), "second.rs".into())].into();
+    krate.env = [("POINT_FILE".into(), "/my_lib/src/second.rs".into())].into();
     let second = environment.crate_graph.insert_crate(krate.clone())?;
     let facade = environment.crate_graph.insert_crate(Crate {
         name: "facade".into(),
