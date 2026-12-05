@@ -1,0 +1,3 @@
+[submodule "vendor/rust-analyzer"]
+	path = vendor/rust-analyzer
+	url = https://github.com/Yu-yu0202/rust-analyzer.git
