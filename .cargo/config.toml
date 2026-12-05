@@ -4,3 +4,4 @@ check-wasm = "check --target wasm32-unknown-unknown"
 
 [target.wasm32-unknown-unknown]
 rustflags = ["--cfg", "no_salsa_async_drops"]
+runner = "wasm-bindgen-test-runner"

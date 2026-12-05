@@ -19,9 +19,10 @@ use ra_ide::{
 use ra_ide_db::base_db::{
     AbsPathBuf, CrateOrigin, CrateWorkspaceData, Env, FileSet, TargetKind, VfsPath,
 };
+use rustable_environment::environment::Environment;
 use triomphe::Arc;
 
-use crate::error::AnalyzerError;
+use crate::error::{AnalyzerError, EnvironmentLoadError};
 
 /// Code analyzer for the rust code.
 ///
@@ -34,14 +35,9 @@ pub struct Analyzer {
 }
 
 impl Analyzer {
-    #[expect(
-        clippy::missing_panics_doc,
-        reason = "Line 57 `unwrap()` is not possible to panic"
-    )]
     /// Creates a new [`Analyzer`] instance.
     #[must_use]
     pub fn new() -> Self {
-        let mut host = AnalysisHost::default();
         let file_id = FileId::from_raw(0);
 
         let mut files = FileSet::default();
@@ -65,13 +61,7 @@ impl Analyzer {
             TargetKind::Lib {
                 is_proc_macro: false,
             },
-            Arc::new(
-                #[expect(
-                    clippy::unwrap_used,
-                    reason = "'/' is always a valid absolute UTF-8 path"
-                )]
-                AbsPathBuf::try_from("/").unwrap(),
-            ),
+            proc_macro_cwd(),
             Arc::new(CrateWorkspaceData {
                 target: Err("target not configured".into()),
                 toolchain: None,
@@ -82,8 +72,30 @@ impl Analyzer {
 
         change.set_roots(vec![SourceRoot::new_local(files)]);
         change.set_crate_graph(graph);
-        change.change_file(file_id, Some(String::new()));
+        Self::from_change(change, file_id)
+    }
 
+    /// Creates an analyzer with a single editable user crate in the named profile.
+    ///
+    /// Environment sources are loaded as read-only inputs. Use [`Self::set_source`]
+    /// to replace the initially empty user source. Multiple analyzers can load the
+    /// same environment with different profiles.
+    ///
+    /// # Errors
+    ///
+    /// Returns an error if the environment is invalid, the profile is unknown, or
+    /// the environment cannot be represented in rust-analyzer.
+    pub fn from_environment(
+        environment: &Environment,
+        profile: &str,
+    ) -> Result<Self, EnvironmentLoadError> {
+        let (change, file_id) = crate::environment::load(environment, profile)?;
+        Ok(Self::from_change(change, file_id))
+    }
+
+    fn from_change(mut change: ChangeWithProcMacros, file_id: FileId) -> Self {
+        let mut host = AnalysisHost::default();
+        change.change_file(file_id, Some(String::new()));
         _ = host.apply_change(change);
 
         Self {
@@ -123,6 +135,18 @@ impl Analyzer {
             offset: TextSize::from(offset),
         })
     }
+}
+
+pub(crate) fn proc_macro_cwd() -> Arc<AbsPathBuf> {
+    // No proc-macro process is started; the graph still requires an absolute CWD.
+    let root = if cfg!(windows) { "C:/" } else { "/" };
+    Arc::new(
+        #[expect(
+            clippy::unwrap_used,
+            reason = "The platform root is absolute, including with the submodule's WASM path handling"
+        )]
+        AbsPathBuf::try_from(root).unwrap(),
+    )
 }
 
 impl Default for Analyzer {

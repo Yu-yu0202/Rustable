@@ -15,4 +15,5 @@ extern crate self as rustable_analyzer;
 
 pub mod analyzer;
 pub mod completion;
+mod environment;
 pub mod error;

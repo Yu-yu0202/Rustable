@@ -14,10 +14,12 @@ ra_ide_db = { package = "ide-db", path = "vendor/rust-analyzer/crates/ide-db" }
 ra_base_db = { package = "base-db", path = "vendor/rust-analyzer/crates/base-db" }
 ra_hir = { package = "hir", path = "vendor/rust-analyzer/crates/hir" }
 ra_cfg = { package = "cfg", path = "vendor/rust-analyzer/crates/cfg" }
+ra_intern = { package = "intern", path = "vendor/rust-analyzer/crates/intern" }
 
 serde = { version = "1.0.229", features = ["derive"] }
 
 rustable-analyzer = { version = "0.1.0", path = "crates/analyzer" }
+rustable-environment = { version = "0.1.0", path = "crates/environment" }
 
 [workspace.lints.rust]
 missing_docs = "warn"

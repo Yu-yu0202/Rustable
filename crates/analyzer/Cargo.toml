@@ -13,8 +13,14 @@ ra_ide_db.workspace = true
 ra_base_db.workspace = true
 ra_hir.workspace = true
 ra_cfg.workspace = true
+ra_intern.workspace = true
+
+rustable-environment.workspace = true
 
 serde.workspace = true
 
 triomphe = "0.1.17"
 thiserror = "2.0.21"
+
+[target.'cfg(target_arch = "wasm32")'.dev-dependencies]
+wasm-bindgen-test = "0.3.80"
